@@ -1,674 +1,562 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b20">
-<title>EBK — Your World</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBK | Plateforme Gaming</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ebk: {
+                            bg: '#0c0d10',
+                            surface: '#121318',
+                            card: '#1a1b22',
+                            border: '#272832',
+                            primary: '#ff2a54',
+                            primaryHover: '#e01c43',
+                            accent: '#3b82f6',
+                            text: '#f3f4f6',
+                            muted: '#9ca3af'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0c0d10;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        .font-gaming { font-family: 'Orbitron', sans-serif; }
+        .font-tech { font-family: 'Rajdhani', sans-serif; }
+        
+        /* Personnalisation Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0c0d10; }
+        ::-webkit-scrollbar-thumb { background: #272832; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff2a54; }
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
-
-:root {
-  --pink: #ff42a1;
-  --purple: #8c4dff;
-  --blue: #39c9ff;
-  --bg: #100b20;
-  --panel: rgba(255,255,255,.07);
-  --text: #fff;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-  transition: background .4s;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 50% 0%, #7d277c55, transparent 55%),
-    radial-gradient(ellipse at 100% 80%, #293f9b33, transparent 45%);
-  pointer-events: none;
-  z-index: -1;
-}
-
-button {
-  cursor: pointer;
-  font-family: inherit;
-  color: white;
-}
-
-header {
-  height: 75px;
-  padding: 0 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #ffffff18;
-  background: #100b20dd;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  backdrop-filter: blur(15px);
-}
-
-.logo {
-  font-family: Orbitron;
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 5px;
-  color: white;
-  text-shadow: 0 0 15px var(--pink);
-}
-
-nav {
-  display: flex;
-  gap: 25px;
-}
-
-nav button {
-  background: none;
-  border: none;
-  color: #c9c1db;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .2s;
-}
-
-nav button:hover {
-  color: var(--pink);
-}
-
-.hero {
-  min-height: 570px;
-  padding: 90px 20px 70px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.sun {
-  width: 240px;
-  height: 240px;
-  border-radius: 50%;
-  position: absolute;
-  top: 90px;
-  background: linear-gradient(#ffb34e, #ff399e, #9a36ff);
-  opacity: .7;
-  filter: blur(1px);
-  box-shadow: 0 0 100px #ff399e66;
-}
-
-.hero h1 {
-  font-family: Orbitron;
-  font-size: clamp(75px, 17vw, 165px);
-  font-weight: 900;
-  letter-spacing: 8px;
-  position: relative;
-  z-index: 1;
-  color: white;
-  text-shadow: 0 0 20px #ff42a1, 0 0 65px #8c4dff;
-}
-
-.hero h2 {
-  font-size: clamp(13px, 3vw, 19px);
-  letter-spacing: 5px;
-  margin-top: 15px;
-  position: relative;
-  z-index: 1;
-  color: #ffc0e4;
-}
-
-.hero p {
-  margin-top: 25px;
-  color: #ded4ed;
-  max-width: 500px;
-  line-height: 1.8;
-  position: relative;
-  z-index: 1;
-}
-
-.main-btn {
-  margin-top: 30px;
-  padding: 15px 32px;
-  border: none;
-  border-radius: 30px;
-  background: linear-gradient(110deg, var(--pink), var(--purple));
-  font-weight: 800;
-  box-shadow: 0 0 25px #ff42a155;
-  transition: .3s;
-  position: relative;
-  z-index: 1;
-}
-
-.main-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 0 35px #ff42a199;
-}
-
-.palms {
-  position: absolute;
-  bottom: 10px;
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  padding: 0 5%;
-  font-size: 65px;
-  opacity: .75;
-  pointer-events: none;
-}
-
-section {
-  padding: 65px 7%;
-  scroll-margin-top: 75px;
-}
-
-.section-title {
-  font-family: Orbitron;
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.section-sub {
-  color: #a99dbb;
-  margin-bottom: 30px;
-  line-height: 1.6;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid #ffffff20;
-  border-radius: 20px;
-  padding: 25px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 40px #0002;
-}
-
-.chat-layout {
-  max-width: 850px;
-  margin: auto;
-}
-
-.chat-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 18px;
-  border-bottom: 1px solid #ffffff20;
-}
-
-.online {
-  color: #55e7a3;
-  font-size: 12px;
-}
-
-.messages {
-  height: 300px;
-  overflow-y: auto;
-  padding: 20px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-.message {
-  max-width: 85%;
-  padding: 13px 17px;
-  border-radius: 15px;
-  font-size: 14px;
-  line-height: 1.6;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.bot {
-  background: #ffffff12;
-  border: 1px solid #ffffff15;
-  align-self: flex-start;
-}
-
-.user {
-  background: linear-gradient(120deg, #a23dd8, #e43e98);
-  align-self: flex-end;
-}
-
-.chat-input {
-  display: flex;
-  gap: 10px;
-  border-top: 1px solid #ffffff20;
-  padding-top: 18px;
-}
-
-.chat-input input {
-  flex: 1;
-  min-width: 0;
-  background: #ffffff0d;
-  border: 1px solid #ffffff25;
-  border-radius: 12px;
-  padding: 15px;
-  color: white;
-  outline: none;
-}
-
-.chat-input input:focus {
-  border-color: var(--pink);
-}
-
-.send {
-  border: none;
-  border-radius: 12px;
-  padding: 0 20px;
-  background: linear-gradient(120deg, var(--pink), var(--purple));
-  font-weight: 800;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 20px;
-}
-
-.store-card {
-  text-align: center;
-  transition: .3s;
-}
-
-.store-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--pink);
-}
-
-.store-icon {
-  font-size: 48px;
-  margin-bottom: 18px;
-}
-
-.store-card h3 {
-  margin-bottom: 10px;
-}
-
-.store-card p {
-  color: #b6a9c8;
-  font-size: 13px;
-  line-height: 1.6;
-  min-height: 42px;
-}
-
-.price {
-  color: #ff91d1;
-  margin: 15px 0;
-  font-weight: 800;
-}
-
-.buy {
-  border: 1px solid #ff42a1;
-  background: #ff42a11c;
-  border-radius: 20px;
-  padding: 10px 22px;
-  font-weight: 700;
-}
-
-.buy:hover {
-  background: #ff42a1;
-}
-
-.theme-preview {
-  height: 90px;
-  border-radius: 12px;
-  margin-bottom: 15px;
-}
-
-.theme-card {
-  text-align: center;
-}
-
-.theme-card button {
-  margin-top: 15px;
-  border: none;
-  background: linear-gradient(110deg, var(--pink), var(--purple));
-  padding: 10px 20px;
-  border-radius: 20px;
-}
-
-footer {
-  padding: 45px 20px;
-  text-align: center;
-  border-top: 1px solid #ffffff20;
-  color: #9c91ac;
-  font-size: 12px;
-  line-height: 2;
-}
-
-footer strong {
-  color: white;
-  font-family: Orbitron;
-  letter-spacing: 4px;
-  font-size: 20px;
-}
-
-@media(max-width:600px) {
-  header {
-    padding: 0 5%;
-    height: 65px;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
-  nav {
-    gap: 12px;
-  }
-
-  nav button {
-    font-size: 10px;
-  }
-
-  .hero {
-    min-height: 500px;
-  }
-
-  section {
-    padding: 50px 5%;
-  }
-
-  .panel {
-    padding: 18px;
-  }
-
-  .palms {
-    font-size: 40px;
-  }
-}
-</style>
+        .glass-panel {
+            background: rgba(18, 19, 24, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 42, 84, 0.15);
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
 </head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-ebk-primary selection:text-white">
 
-<body>
-
-<header>
-  <div class="logo">EBK.</div>
-  <nav>
-    <button onclick="go('home')">HOME</button>
-    <button onclick="go('chat')">AI</button>
-    <button onclick="go('store')">STORE</button>
-    <button onclick="go('themes')">THEMES</button>
-  </nav>
-</header>
-
-<!-- HOME -->
-
-<div class="hero" id="home">
-  <div class="sun"></div>
-
-  <h1>EBK</h1>
-  <h2>YOUR WORLD. YOUR AI. YOUR RULES.</h2>
-
-  <p>
-    Bienvenue dans un nouvel univers.
-    Une intelligence artificielle, une boutique
-    et un monde entièrement personnalisable.
-  </p>
-
-  <button class="main-btn" onclick="go('chat')">
-    DISCOVER EBK AI →
-  </button>
-
-  <div class="palms">
-    <span>🌴</span>
-    <span>🌴</span>
-  </div>
-</div>
-
-<!-- AI -->
-
-<section id="chat">
-  <div class="chat-layout">
-    <h2 class="section-title">🤖 EBK AI</h2>
-    <p class="section-sub">
-      Ton assistant intelligent est prêt à discuter.
-    </p>
-
-    <div class="panel">
-      <div class="chat-header">
-        <strong>EBK ASSISTANT</strong>
-        <span class="online">● ONLINE</span>
-      </div>
-
-      <div class="messages" id="messages">
-        <div class="message bot">
-          Salut ! Bienvenue sur EBK.
-          Je suis ton assistant. Comment puis-je t'aider aujourd'hui ?
+    <!-- Top Navigation Header -->
+    <header class="glass-panel sticky top-0 z-50 px-4 py-3 flex items-center justify-between border-b border-ebk-border">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ebk-primary to-rose-900 flex items-center justify-center shadow-lg shadow-ebk-primary/30 border border-red-500/30">
+                <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-gaming font-black text-xl tracking-wider text-white flex items-center gap-1">
+                    EB<span class="text-ebk-primary">K</span>
+                </h1>
+                <p class="text-[10px] text-ebk-muted tracking-widest uppercase font-tech">Gaming Platform</p>
+            </div>
         </div>
-      </div>
+        
+        <div class="flex items-center gap-2">
+            <button onclick="switchTab('settings')" class="w-10 h-10 rounded-xl bg-ebk-card border border-ebk-border flex items-center justify-center text-ebk-muted hover:text-white hover:border-ebk-primary transition-all">
+                <i class="fa-solid fa-gear"></i>
+            </button>
+        </div>
+    </header>
 
-      <form class="chat-input" id="chatForm">
-        <input
-          id="userInput"
-          type="text"
-          placeholder="Écris ton message..."
-          autocomplete="off"
-          required
-        >
-        <button class="send" type="submit">SEND</button>
-      </form>
+    <!-- Main Container (Dynamic Views) -->
+    <main class="flex-1 max-w-4xl w-full mx-auto p-4 pb-24">
+
+        <!-- 1. ACCUEIL VIEW -->
+        <div id="view-home" class="tab-content active space-y-6">
+            <div class="relative overflow-hidden rounded-2xl glass-panel p-6 border border-ebk-border">
+                <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-ebk-primary/10 rounded-full blur-3xl"></div>
+                <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-4">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-ebk-primary/20 text-ebk-primary text-xs font-semibold uppercase tracking-wider">En ligne</span>
+                        <h2 class="font-gaming text-2xl md:text-3xl font-bold mt-2 text-white" id="home-display-name">Joueur EBK</h2>
+                        <p class="text-ebk-muted text-sm mt-1">Prêt pour de nouvelles sessions de jeu et classements ?</p>
+                    </div>
+                    <button onclick="switchTab('games')" class="px-6 py-3 rounded-xl bg-ebk-primary hover:bg-ebk-primaryHover text-white font-gaming text-sm tracking-wide shadow-lg shadow-ebk-primary/30 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad"></i> Lancer "Classements"
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div onclick="switchTab('friends')" class="glass-panel p-5 rounded-2xl border border-ebk-border hover:border-ebk-primary/50 transition-all cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-user-group"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-gaming font-bold text-white">Amis & Groupes</h3>
+                            <p class="text-xs text-ebk-muted mt-0.5">Gérer vos relations et salons privés</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-ebk-muted"></i>
+                </div>
+
+                <div onclick="switchTab('profile')" class="glass-panel p-5 rounded-2xl border border-ebk-border hover:border-ebk-primary/50 transition-all cursor-pointer flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-id-badge"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-gaming font-bold text-white">Profil & Studio</h3>
+                            <p class="text-xs text-ebk-muted mt-0.5">Personnaliser votre identité visuelle</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-ebk-muted"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PROFIL VIEW -->
+        <div id="view-profile" class="tab-content space-y-6">
+            <div class="glass-panel rounded-2xl overflow-hidden border border-ebk-border">
+                <!-- Banner Preview -->
+                <div id="profile-banner-preview" class="h-36 bg-gradient-to-r from-red-900 via-zinc-900 to-black bg-cover bg-center relative">
+                    <div class="absolute inset-0 bg-black/30"></div>
+                </div>
+                <!-- Avatar & Info -->
+                <div class="px-6 pb-6 relative">
+                    <div class="flex justify-between items-end -mt-12 mb-4">
+                        <div class="relative">
+                            <div id="profile-avatar-preview" class="w-24 h-24 rounded-2xl bg-ebk-card border-4 border-ebk-surface bg-cover bg-center shadow-xl flex items-center justify-center text-3xl text-ebk-muted font-gaming">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 id="profile-name-preview" class="font-gaming text-xl font-bold text-white">Joueur EBK</h2>
+                        <p id="profile-handle-preview" class="text-xs text-ebk-primary font-tech">@ebk_user</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customization Form -->
+            <div class="glass-panel p-6 rounded-2xl border border-ebk-border space-y-4">
+                <h3 class="font-gaming font-bold text-white text-lg border-b border-ebk-border pb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-wand-magic-sparkles text-ebk-primary"></i> Éditer le Profil
+                </h3>
+                
+                <div>
+                    <label class="block text-xs font-medium text-ebk-muted mb-1">Nom d'affichage</label>
+                    <input type="text" id="input-display-name" class="w-full bg-ebk-card border border-ebk-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-ebk-primary" placeholder="Votre pseudo">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-medium text-ebk-muted mb-1">Nom d'utilisateur unique (@)</label>
+                    <input type="text" id="input-username" class="w-full bg-ebk-card border border-ebk-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-ebk-primary" placeholder="pseudo_unique">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-medium text-ebk-muted mb-1">Photo de profil</label>
+                        <input type="file" id="input-avatar-file" accept="image/*" class="w-full text-xs text-ebk-muted file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-ebk-primary file:text-white hover:file:bg-ebk-primaryHover cursor-pointer">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-ebk-muted mb-1">Bannière de profil</label>
+                        <input type="file" id="input-banner-file" accept="image/*" class="w-full text-xs text-ebk-muted file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-ebk-primary file:text-white hover:file:bg-ebk-primaryHover cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button onclick="saveProfile()" class="flex-1 py-3 bg-ebk-primary hover:bg-ebk-primaryHover text-white rounded-xl font-gaming text-sm font-bold shadow-lg shadow-ebk-primary/30 transition-all">Enregistrer</button>
+                    <button onclick="resetProfile()" class="px-4 py-3 bg-ebk-card border border-ebk-border hover:bg-zinc-800 text-ebk-muted hover:text-white rounded-xl font-gaming text-sm transition-all">Réinitialiser</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. AMIS & GROUPES VIEW -->
+        <div id="view-friends" class="tab-content space-y-6">
+            <div class="glass-panel p-6 rounded-2xl border border-ebk-border space-y-4">
+                <h3 class="font-gaming font-bold text-white text-lg flex items-center justify-between">
+                    <span>Gestion des Amis</span>
+                    <button onclick="openAddFriendModal()" class="px-3 py-1.5 rounded-xl bg-ebk-primary text-white text-xs font-gaming shadow-md">Ajouter</button>
+                </h3>
+                
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-ebk-muted text-sm"></i>
+                    <input type="text" id="search-friend-input" oninput="filterFriends(this.value)" placeholder="Rechercher un ami par son nom..." class="w-full bg-ebk-card border border-ebk-border rounded-xl pl-11 pr-4 py-2.5 text-sm text-white focus:outline-none focus:border-ebk-primary">
+                </div>
+
+                <div id="friends-list-container" class="space-y-2">
+                    <!-- Dynamic Friends List -->
+                    <div class="text-center py-8 text-ebk-muted text-sm">Aucun ami pour le moment. Ajoutez des joueurs !</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. JEUX (CLASSEMENTS) VIEW -->
+        <div id="view-games" class="tab-content space-y-6">
+            <div class="glass-panel p-6 rounded-2xl border border-ebk-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-400 text-xs font-semibold uppercase tracking-wider">Jeu multijoueur</span>
+                    <h2 class="font-gaming text-2xl font-bold mt-2 text-white">Classements (S - A - B - C - D)</h2>
+                    <p class="text-ebk-muted text-sm mt-1">Insérez des photos de personnages et classez-les dans les catégories.</p>
+                </div>
+                <button onclick="openSendChallengeModal()" class="px-5 py-3 rounded-xl bg-ebk-primary hover:bg-ebk-primaryHover text-white font-gaming text-sm font-bold shadow-lg shadow-ebk-primary/30 transition-all flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-paper-plane"></i> Envoyer une demande à un ami
+                </button>
+            </div>
+
+            <!-- Image Tray to Classify -->
+            <div class="glass-panel p-4 rounded-2xl border border-ebk-border space-y-3">
+                <div class="flex items-center justify-between">
+                    <h4 class="font-gaming text-sm font-bold text-white">Bac à éléments à classer</h4>
+                    <label class="px-3 py-1.5 rounded-xl bg-ebk-card border border-ebk-border hover:border-ebk-primary text-xs text-white cursor-pointer flex items-center gap-2">
+                        <i class="fa-solid fa-plus text-ebk-primary"></i> Insérer une photo
+                        <input type="file" id="game-image-input" accept="image/*" class="hidden" onchange="addCardToTray(event)">
+                    </label>
+                </div>
+                <div id="game-tray" class="flex gap-3 overflow-x-auto min-h-[90px] p-2 bg-ebk-bg rounded-xl border border-ebk-border items-center">
+                    <span class="text-xs text-ebk-muted italic px-2">Insérez des photos pour commencer le classement...</span>
+                </div>
+            </div>
+
+            <!-- Tier List S to D -->
+            <div class="space-y-3">
+                <!-- S Tier -->
+                <div class="flex items-center bg-ebk-surface border border-red-500/40 rounded-xl overflow-hidden min-h-[70px]">
+                    <div class="w-20 bg-red-600/30 border-r border-red-500/40 flex items-center justify-center font-gaming font-black text-red-400 text-xl">S</div>
+                    <div class="flex-1 p-2 flex gap-2 overflow-x-auto tier-drop-zone" data-tier="S" ondragover="allowDrop(event)" ondrop="dropCard(event)"></div>
+                </div>
+                <!-- A Tier -->
+                <div class="flex items-center bg-ebk-surface border border-orange-500/40 rounded-xl overflow-hidden min-h-[70px]">
+                    <div class="w-20 bg-orange-600/30 border-r border-orange-500/40 flex items-center justify-center font-gaming font-black text-orange-400 text-xl">A</div>
+                    <div class="flex-1 p-2 flex gap-2 overflow-x-auto tier-drop-zone" data-tier="A" ondragover="allowDrop(event)" ondrop="dropCard(event)"></div>
+                </div>
+                <!-- B Tier -->
+                <div class="flex items-center bg-ebk-surface border border-yellow-500/40 rounded-xl overflow-hidden min-h-[70px]">
+                    <div class="w-20 bg-yellow-600/30 border-r border-yellow-500/40 flex items-center justify-center font-gaming font-black text-yellow-400 text-xl">B</div>
+                    <div class="flex-1 p-2 flex gap-2 overflow-x-auto tier-drop-zone" data-tier="B" ondragover="allowDrop(event)" ondrop="dropCard(event)"></div>
+                </div>
+                <!-- C Tier -->
+                <div class="flex items-center bg-ebk-surface border border-green-500/40 rounded-xl overflow-hidden min-h-[70px]">
+                    <div class="w-20 bg-green-600/30 border-r border-green-500/40 flex items-center justify-center font-gaming font-black text-green-400 text-xl">C</div>
+                    <div class="flex-1 p-2 flex gap-2 overflow-x-auto tier-drop-zone" data-tier="C" ondragover="allowDrop(event)" ondrop="dropCard(event)"></div>
+                </div>
+                <!-- D Tier -->
+                <div class="flex items-center bg-ebk-surface border border-blue-500/40 rounded-xl overflow-hidden min-h-[70px]">
+                    <div class="w-20 bg-blue-600/30 border-r border-blue-500/40 flex items-center justify-center font-gaming font-black text-blue-400 text-xl">D</div>
+                    <div class="flex-1 p-2 flex gap-2 overflow-x-auto tier-drop-zone" data-tier="D" ondragover="allowDrop(event)" ondrop="dropCard(event)"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. PARAMÈTRES VIEW -->
+        <div id="view-settings" class="tab-content space-y-6">
+            <div class="glass-panel p-6 rounded-2xl border border-ebk-border space-y-4">
+                <h3 class="font-gaming font-bold text-white text-lg border-b border-ebk-border pb-3">Paramètres de l'application</h3>
+                
+                <div class="flex items-center justify-between py-2">
+                    <div>
+                        <h4 class="text-sm font-semibold text-white">Thème Visuel</h4>
+                        <p class="text-xs text-ebk-muted">Couleurs principales de l'interface EBK</p>
+                    </div>
+                    <select id="theme-selector" onchange="changeTheme(this.value)" class="bg-ebk-card border border-ebk-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-ebk-primary">
+                        <option value="red">Rouge & Gris (Défaut)</option>
+                        <option value="purple">Violet Néon</option>
+                        <option value="blue">Bleu Électrique</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="glass-panel fixed bottom-0 left-0 right-0 z-50 border-t border-ebk-border px-2 py-2 flex justify-around items-center">
+        <button onclick="switchTab('home')" class="nav-btn flex flex-col items-center justify-center w-16 py-1 text-ebk-primary" data-tab="home">
+            <i class="fa-solid fa-house text-lg"></i>
+            <span class="text-[10px] font-medium mt-1">Accueil</span>
+        </button>
+        <button onclick="switchTab('profile')" class="nav-btn flex flex-col items-center justify-center w-16 py-1 text-ebk-muted hover:text-white" data-tab="profile">
+            <i class="fa-solid fa-user text-lg"></i>
+            <span class="text-[10px] font-medium mt-1">Profil</span>
+        </button>
+        <button onclick="switchTab('friends')" class="nav-btn flex flex-col items-center justify-center w-16 py-1 text-ebk-muted hover:text-white" data-tab="friends">
+            <i class="fa-solid fa-user-group text-lg"></i>
+            <span class="text-[10px] font-medium mt-1">Amis</span>
+        </button>
+        <button onclick="switchTab('games')" class="nav-btn flex flex-col items-center justify-center w-16 py-1 text-ebk-muted hover:text-white" data-tab="games">
+            <i class="fa-solid fa-gamepad text-lg"></i>
+            <span class="text-[10px] font-medium mt-1">Jeux</span>
+        </button>
+        <button onclick="switchTab('settings')" class="nav-btn flex flex-col items-center justify-center w-16 py-1 text-ebk-muted hover:text-white" data-tab="settings">
+            <i class="fa-solid fa-gear text-lg"></i>
+            <span class="text-[10px] font-medium mt-1">Options</span>
+        </button>
+    </nav>
+
+    <!-- Modals (Add Friend & Send Challenge) -->
+    <div id="modal-add-friend" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-md p-6 rounded-2xl border border-ebk-border space-y-4">
+            <h3 class="font-gaming font-bold text-white text-lg">Ajouter un ami</h3>
+            <input type="text" id="modal-friend-name" placeholder="Nom d'affichage ou @pseudo" class="w-full bg-ebk-card border border-ebk-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-ebk-primary">
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeModals()" class="px-4 py-2 bg-ebk-card text-ebk-muted rounded-xl text-xs font-semibold">Annuler</button>
+                <button onclick="submitAddFriend()" class="px-4 py-2 bg-ebk-primary text-white rounded-xl text-xs font-semibold">Ajouter</button>
+            </div>
+        </div>
     </div>
 
-    <p style="color:#9387a8;font-size:11px;margin-top:12px">
-      Version de démonstration : les réponses sont générées localement.
-    </p>
-  </div>
-</section>
-
-<!-- STORE -->
-
-<section id="store">
-  <h2 class="section-title">🛍️ EBK STORE</h2>
-  <p class="section-sub">
-    Découvre les personnalisations de ton univers.
-  </p>
-
-  <div class="grid">
-
-    <div class="panel store-card">
-      <div class="store-icon">🌸</div>
-      <h3>Pink Neon</h3>
-      <p>Un thème rose lumineux et futuriste.</p>
-      <div class="price">GRATUIT</div>
-      <button class="buy" onclick="setTheme('pink')">ACTIVER</button>
+    <div id="modal-send-challenge" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-md p-6 rounded-2xl border border-ebk-border space-y-4">
+            <h3 class="font-gaming font-bold text-white text-lg">Envoyer une demande (Classements)</h3>
+            <p class="text-xs text-ebk-muted">Choisissez un ami à inviter pour une session de classement conjointe :</p>
+            <div id="challenge-friends-list" class="space-y-2 max-h-48 overflow-y-auto">
+                <div class="text-xs text-ebk-muted italic">Aucun ami disponible. Ajoutez d'abord des amis !</div>
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="closeModals()" class="px-4 py-2 bg-ebk-card text-ebk-muted rounded-xl text-xs font-semibold">Fermer</button>
+            </div>
+        </div>
     </div>
 
-    <div class="panel store-card">
-      <div class="store-icon">🌊</div>
-      <h3>Ocean Blue</h3>
-      <p>Une ambiance bleue inspirée de l'océan.</p>
-      <div class="price">GRATUIT</div>
-      <button class="buy" onclick="setTheme('blue')">ACTIVER</button>
-    </div>
+    <script>
+        // State Management
+        let userProfile = {
+            displayName: "Joueur EBK",
+            username: "ebk_user",
+            avatar: "",
+            banner: ""
+        };
+        let friendsList = [];
 
-    <div class="panel store-card">
-      <div class="store-icon">💜</div>
-      <h3>Purple Night</h3>
-      <p>Une atmosphère violette mystérieuse.</p>
-      <div class="price">GRATUIT</div>
-      <button class="buy" onclick="setTheme('purple')">ACTIVER</button>
-    </div>
+        // Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            loadUserData();
+        });
 
-  </div>
-</section>
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-ebk-primary');
+                btn.classList.add('text-ebk-muted');
+            });
 
-<!-- THEMES -->
+            const targetTab = document.getElementById(`view-${tabId}`);
+            if (targetTab) targetTab.classList.add('active');
 
-<section id="themes">
-  <h2 class="section-title">🎨 CUSTOMIZATION</h2>
-  <p class="section-sub">
-    Choisis l'ambiance de ton EBK.
-  </p>
+            const targetBtn = document.querySelector(`.nav-btn[data-tab="${tabId}"]`);
+            if (targetBtn) {
+                targetBtn.classList.remove('text-ebk-muted');
+                targetBtn.classList.add('text-ebk-primary');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-  <div class="grid">
+        // Profile Management
+        function loadUserData() {
+            const saved = localStorage.getItem('ebk_profile');
+            if (saved) {
+                userProfile = JSON.parse(saved);
+            }
+            document.getElementById('input-display-name').value = userProfile.displayName;
+            document.getElementById('input-username').value = userProfile.username;
+            document.getElementById('home-display-name').innerText = userProfile.displayName;
+            document.getElementById('profile-name-preview').innerText = userProfile.displayName;
+            document.getElementById('profile-handle-preview').innerText = '@' + userProfile.username;
 
-    <div class="panel theme-card">
-      <div class="theme-preview"
-        style="background:linear-gradient(120deg,#ff42a1,#8c4dff)">
-      </div>
-      <h3>VICE CITY</h3>
-      <button onclick="setTheme('pink')">SELECT</button>
-    </div>
+            if (userProfile.avatar) {
+                document.getElementById('profile-avatar-preview').style.backgroundImage = `url(${userProfile.avatar})`;
+                document.getElementById('profile-avatar-preview').innerHTML = '';
+            }
+            if (userProfile.banner) {
+                document.getElementById('profile-banner-preview').style.backgroundImage = `url(${userProfile.banner})`;
+            }
+        }
 
-    <div class="panel theme-card">
-      <div class="theme-preview"
-        style="background:linear-gradient(120deg,#007dff,#00e5ff)">
-      </div>
-      <h3>OCEAN</h3>
-      <button onclick="setTheme('blue')">SELECT</button>
-    </div>
+        function saveProfile() {
+            userProfile.displayName = document.getElementById('input-display-name').value || 'Joueur EBK';
+            userProfile.username = document.getElementById('input-username').value || 'ebk_user';
 
-    <div class="panel theme-card">
-      <div class="theme-preview"
-        style="background:linear-gradient(120deg,#5422b5,#c04aff)">
-      </div>
-      <h3>NIGHT</h3>
-      <button onclick="setTheme('purple')">SELECT</button>
-    </div>
+            const avatarFile = document.getElementById('input-avatar-file').files[0];
+            const bannerFile = document.getElementById('input-banner-file').files[0];
 
-  </div>
-</section>
+            let pendingReads = 0;
 
-<footer>
-  <strong>EBK</strong>
-  <p>YOUR WORLD. YOUR AI. YOUR RULES.</p>
-  <p>© 2026 EBK — ALL RIGHTS RESERVED.</p>
-</footer>
+            if (avatarFile) {
+                pendingReads++;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    userProfile.avatar = e.target.result;
+                    finishSave();
+                };
+                reader.readAsDataURL(avatarFile);
+            }
 
-<script>
+            if (bannerFile) {
+                pendingReads++;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    userProfile.banner = e.target.result;
+                    finishSave();
+                };
+                reader.readAsDataURL(bannerFile);
+            }
 
-// NAVIGATION
+            if (pendingReads === 0) {
+                finishSave();
+            }
+        }
 
-function go(id) {
-  document.getElementById(id).scrollIntoView({
-    behavior: "smooth"
-  });
-}
+        function finishSave() {
+            localStorage.setItem('ebk_profile', JSON.stringify(userProfile));
+            loadUserData();
+            alert('Profil mis à jour avec succès !');
+        }
 
-// THEMES
+        function resetProfile() {
+            localStorage.removeItem('ebk_profile');
+            userProfile = { displayName: "Joueur EBK", username: "ebk_user", avatar: "", banner: "" };
+            loadUserData();
+            document.getElementById('profile-avatar-preview').style.backgroundImage = '';
+            document.getElementById('profile-avatar-preview').innerHTML = '<i class="fa-solid fa-user"></i>';
+            document.getElementById('profile-banner-preview').style.backgroundImage = '';
+            alert('Profil réinitialisé.');
+        }
 
-function setTheme(theme) {
-  const root = document.documentElement;
+        // Friends System
+        function openAddFriendModal() {
+            document.getElementById('modal-add-friend').classList.remove('hidden');
+        }
 
-  const themes = {
-    pink: {
-      pink: "#ff42a1",
-      purple: "#8c4dff",
-      blue: "#39c9ff",
-      bg: "#100b20"
-    },
-    blue: {
-      pink: "#00bfff",
-      purple: "#2455d9",
-      blue: "#39e5ff",
-      bg: "#071426"
-    },
-    purple: {
-      pink: "#b45aff",
-      purple: "#6328c9",
-      blue: "#d16aff",
-      bg: "#130b24"
-    }
-  };
+        function closeModals() {
+            document.getElementById('modal-add-friend').classList.add('hidden');
+            document.getElementById('modal-send-challenge').classList.add('hidden');
+        }
 
-  const selected = themes[theme];
+        function submitAddFriend() {
+            const name = document.getElementById('modal-friend-name').value.trim();
+            if (name) {
+                friendsList.push({ name: name, status: 'En ligne' });
+                renderFriends();
+                document.getElementById('modal-friend-name').value = '';
+                closeModals();
+            }
+        }
 
-  Object.keys(selected).forEach(key => {
-    root.style.setProperty("--" + key, selected[key]);
-  });
+        function renderFriends() {
+            const container = document.getElementById('friends-list-container');
+            if (friendsList.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-ebk-muted text-sm">Aucun ami pour le moment. Ajoutez des joueurs !</div>`;
+                return;
+            }
+            container.innerHTML = friendsList.map((f, idx) => `
+                <div class="flex items-center justify-between p-3 bg-ebk-card rounded-xl border border-ebk-border">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-ebk-surface border border-ebk-border flex items-center justify-center text-ebk-primary font-gaming font-bold">${f.name[0].toUpperCase()}</div>
+                        <div>
+                            <h4 class="text-sm font-bold text-white">${f.name}</h4>
+                            <span class="text-[10px] text-green-400 font-tech">${f.status}</span>
+                        </div>
+                    </div>
+                    <button onclick="removeFriend(${idx})" class="text-ebk-muted hover:text-red-400 text-xs px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
 
-  localStorage.setItem("ebk-theme", theme);
-}
+        function removeFriend(idx) {
+            friendsList.splice(idx, 1);
+            renderFriends();
+        }
 
-// LOAD SAVED THEME
+        function filterFriends(query) {
+            const items = document.querySelectorAll('#friends-list-container > div');
+            items.forEach(item => {
+                const text = item.innerText.toLowerCase();
+                item.style.display = text.includes(query.toLowerCase()) ? 'flex' : 'none';
+            });
+        }
 
-const savedTheme = localStorage.getItem("ebk-theme");
-if (savedTheme) setTheme(savedTheme);
+        // Game "Classements" (S, A, B, C, D)
+        function addCardToTray(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const tray = document.getElementById('game-tray');
+                    if (tray.querySelector('.italic')) tray.innerHTML = '';
+                    
+                    const cardId = 'card-' + Date.now();
+                    const cardDiv = document.createElement('div');
+                    cardDiv.id = cardId;
+                    cardDiv.className = 'w-16 h-16 rounded-xl border border-ebk-border bg-cover bg-center cursor-grab shrink-0 shadow-md';
+                    cardDiv.style.backgroundImage = `url(${e.target.result})`;
+                    cardDiv.draggable = true;
+                    cardDiv.addEventListener('dragstart', (ev) => {
+                        ev.dataTransfer.setData('text/plain', cardId);
+                    });
 
-// CHATBOT DEMONSTRATION
+                    tray.appendChild(cardDiv);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
 
-const form = document.getElementById("chatForm");
-const input = document.getElementById("userInput");
-const messages = document.getElementById("messages");
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
 
-function addMessage(text, type) {
-  const message = document.createElement("div");
-  message.className = "message " + type;
-  message.textContent = text;
-  messages.appendChild(message);
-  messages.scrollTop = messages.scrollHeight;
-}
+        function dropCard(ev) {
+            ev.preventDefault();
+            const cardId = ev.dataTransfer.getData('text/plain');
+            const card = document.getElementById(cardId);
+            if (card) {
+                let dropZone = ev.target.closest('.tier-drop-zone');
+                if (dropZone) {
+                    dropZone.appendChild(card);
+                }
+            }
+        }
 
-function getReply(text) {
-  const msg = text.toLowerCase();
+        function openSendChallengeModal() {
+            const listContainer = document.getElementById('challenge-friends-list');
+            if (friendsList.length === 0) {
+                listContainer.innerHTML = `<div class="text-xs text-ebk-muted italic">Aucun ami disponible. Ajoutez d'abord des amis !</div>`;
+            } else {
+                listContainer.innerHTML = friendsList.map((f, idx) => `
+                    <div class="flex items-center justify-between p-2.5 bg-ebk-card rounded-xl border border-ebk-border">
+                        <span class="text-xs text-white font-medium">${f.name}</span>
+                        <button onclick="sendChallengeTo('${f.name}')" class="px-3 py-1 bg-ebk-primary text-white text-xs rounded-lg font-gaming">Inviter</button>
+                    </div>
+                `).join('');
+            }
+            document.getElementById('modal-send-challenge').classList.remove('hidden');
+        }
 
-  if (msg.includes("bonjour") || msg.includes("salut")) {
-    return "Salut ! Bienvenue dans l'univers EBK. Que puis-je faire pour toi ?";
-  }
+        function sendChallengeTo(friendName) {
+            alert(`Demande de partie "Classements" envoyée avec succès à ${friendName} !`);
+            closeModals();
+        }
 
-  if (msg.includes("qui es-tu") || msg.includes("ton nom")) {
-    return "Je suis EBK AI, ton assistant virtuel. Je suis là pour discuter, expliquer et t'aider.";
-  }
-
-  if (msg.includes("math") || msg.includes("calcul")) {
-    return "Je peux t'aider en mathématiques ! Donne-moi ton calcul et nous allons le résoudre ensemble.";
-  }
-
-  if (msg.includes("merci")) {
-    return "Avec plaisir ! N'hésite pas si tu as besoin d'autre chose.";
-  }
-
-  if (msg.includes("gta") || msg.includes("vice city")) {
-    return "Vice City, une ambiance incroyable ! EBK reprend cette inspiration avec sa propre identité.";
-  }
-
-  if (msg.includes("aide") || msg.includes("problème")) {
-    return "Bien sûr ! Explique-moi ton problème avec quelques détails. Nous allons chercher une solution ensemble.";
-  }
-
-  if (msg.includes("heure")) {
-    return "Je n'ai pas accès à l'heure réelle dans cette version, mais je peux t'aider avec des calculs de durée.";
-  }
-
-  return "Intéressant ! Peux-tu m'expliquer un peu plus ce que tu veux savoir ? Je vais essayer de t'aider.";
-}
-
-form.addEventListener("submit", function(e) {
-  e.preventDefault();
-
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  addMessage(text, "user");
-  input.value = "";
-
-  setTimeout(() => {
-    addMessage(getReply(text), "bot");
-  }, 500);
-});
-
-</script>
-
+        // Settings / Themes
+        function changeTheme(theme) {
+            // Theme setup hook
+            alert(`Thème appliqué : ${theme}`);
+        }
+    </script>
 </body>
 </html>
