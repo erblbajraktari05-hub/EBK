@@ -1,1 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<title>EBK — Your World</title>
 
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --pink: #ff42a1;
+  --purple: #8c4dff;
+  --blue: #39c9ff;
+  --bg: #100b20;
+  --panel: rgba(255,255,255,.07);
+  --text: #fff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background .4s;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, #7d277c55, transparent 55%),
+    radial-gradient(ellipse at 100% 80%, #293f9b33, transparent 45%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  color: white;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff18;
+  background: #100b20dd;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(15px);
+}
+
+.logo {
+  font-family: Orbitron;
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  color: white;
+  text-shadow: 0 0 15px var(--pink);
+}
+
+nav {
+  display: flex;
+  gap: 25px;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: #c9c1db;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+nav button:hover {
+  color: var(--pink);
+}
+
+.hero {
+  min-height: 570px;
+  padding: 90px 20px 70px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.sun {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  position: absolute;
+  top: 90px;
+  background: linear-gradient(#ffb34e, #ff399e, #9a36ff);
+  opacity: .7;
+  filter: blur(1px);
+  box-shadow: 0 0 100px #ff399e66;
+}
+
+.hero h1 {
+  font-family: Orbitron;
+  font-size: clamp(75px, 17vw, 165px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  position: relative;
+  z-index: 1;
+  color: white;
+  text-shadow: 0 0 20px #ff42a1, 0 0 65px #8c4dff;
+}
+
+.hero h2 {
+  font-size: clamp(13px, 3vw, 19px);
+  letter-spacing: 5px;
+  margin-top: 15px;
+  position: relative;
+  z-index: 1;
+  color: #ffc0e4;
+}
+
+.hero p {
+  margin-top: 25px;
+  color: #ded4ed;
+  max-width: 500px;
+  line-height: 1.8;
+  position: relative;
+  z-index: 1;
+}
+
+.main-btn {
+  margin-top: 30px;
+  padding: 15px 32px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(110deg, var(--pink), var(--purple));
+  font-weight: 800;
+  box-shadow: 0 0 25px #ff42a155;
+  transition: .3s;
+  position: relative;
+  z-index: 1;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 35px #ff42a199;
+}
+
+.palms {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 5%;
+  font-size: 65px;
+  opacity: .75;
+  pointer-events: none;
+}
+
+section {
+  padding: 65px 7%;
+  scroll-margin-top: 75px;
+}
+
+.section-title {
+  font-family: Orbitron;
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+.section-sub {
+  color: #a99dbb;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid #ffffff20;
+  border-radius: 20px;
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 40px #0002;
+}
+
+.chat-layout {
+  max-width: 850px;
+  margin: auto;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+.online {
+  color: #55e7a3;
+  font-size: 12px;
+}
+
+.messages {
+  height: 300px;
+  overflow-y: auto;
+  padding: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  max-width: 85%;
+  padding: 13px 17px;
+  border-radius: 15px;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #ffffff12;
+  border: 1px solid #ffffff15;
+  align-self: flex-start;
+}
+
+.user {
+  background: linear-gradient(120deg, #a23dd8, #e43e98);
+  align-self: flex-end;
+}
+
+.chat-input {
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid #ffffff20;
+  padding-top: 18px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  background: #ffffff0d;
+  border: 1px solid #ffffff25;
+  border-radius: 12px;
+  padding: 15px;
+  color: white;
+  outline: none;
+}
+
+.chat-input input:focus {
+  border-color: var(--pink);
+}
+
+.send {
+  border: none;
+  border-radius: 12px;
+  padding: 0 20px;
+  background: linear-gradient(120deg, var(--pink), var(--purple));
+  font-weight: 800;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.store-card {
+  text-align: center;
+  transition: .3s;
+}
+
+.store-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--pink);
+}
+
+.store-icon {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.store-card h3 {
+  margin-bottom: 10px;
+}
+
+.store-card p {
+  color: #b6a9c8;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+}
+
+.price {
+  color: #ff91d1;
+  margin: 15px 0;
+  font-weight: 800;
+}
+
+.buy {
+  border: 1px solid #ff42a1;
+  background: #ff42a11c;
+  border-radius: 20px;
+  padding: 10px 22px;
+  font-weight: 700;
+}
+
+.buy:hover {
+  background: #ff42a1;
+}
+
+.theme-preview {
+  height: 90px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.theme-card {
+  text-align: center;
+}
+
+.theme-card button {
+  margin-top: 15px;
+  border: none;
+  background: linear-gradient(110deg, var(--pink), var(--purple));
+  padding: 10px 20px;
+  border-radius: 20px;
+}
+
+footer {
+  padding: 45px 20px;
+  text-align: center;
+  border-top: 1px solid #ffffff20;
+  color: #9c91ac;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer strong {
+  color: white;
+  font-family: Orbitron;
+  letter-spacing: 4px;
+  font-size: 20px;
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 0 5%;
+    height: 65px;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav button {
+    font-size: 10px;
+  }
+
+  .hero {
+    min-height: 500px;
+  }
+
+  section {
+    padding: 50px 5%;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .palms {
+    font-size: 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">EBK.</div>
+  <nav>
+    <button onclick="go('home')">HOME</button>
+    <button onclick="go('chat')">AI</button>
+    <button onclick="go('store')">STORE</button>
+    <button onclick="go('themes')">THEMES</button>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+  <div class="sun"></div>
+
+  <h1>EBK</h1>
+  <h2>YOUR WORLD. YOUR AI. YOUR RULES.</h2>
+
+  <p>
+    Bienvenue dans un nouvel univers.
+    Une intelligence artificielle, une boutique
+    et un monde entièrement personnalisable.
+  </p>
+
+  <button class="main-btn" onclick="go('chat')">
+    DISCOVER EBK AI →
+  </button>
+
+  <div class="palms">
+    <span>🌴</span>
+    <span>🌴</span>
+  </div>
+</div>
+
+<!-- AI -->
+
+<section id="chat">
+  <div class="chat-layout">
+    <h2 class="section-title">🤖 EBK AI</h2>
+    <p class="section-sub">
+      Ton assistant intelligent est prêt à discuter.
+    </p>
+
+    <div class="panel">
+      <div class="chat-header">
+        <strong>EBK ASSISTANT</strong>
+        <span class="online">● ONLINE</span>
+      </div>
+
+      <div class="messages" id="messages">
+        <div class="message bot">
+          Salut ! Bienvenue sur EBK.
+          Je suis ton assistant. Comment puis-je t'aider aujourd'hui ?
+        </div>
+      </div>
+
+      <form class="chat-input" id="chatForm">
+        <input
+          id="userInput"
+          type="text"
+          placeholder="Écris ton message..."
+          autocomplete="off"
+          required
+        >
+        <button class="send" type="submit">SEND</button>
+      </form>
+    </div>
+
+    <p style="color:#9387a8;font-size:11px;margin-top:12px">
+      Version de démonstration : les réponses sont générées localement.
+    </p>
+  </div>
+</section>
+
+<!-- STORE -->
+
+<section id="store">
+  <h2 class="section-title">🛍️ EBK STORE</h2>
+  <p class="section-sub">
+    Découvre les personnalisations de ton univers.
+  </p>
+
+  <div class="grid">
+
+    <div class="panel store-card">
+      <div class="store-icon">🌸</div>
+      <h3>Pink Neon</h3>
+      <p>Un thème rose lumineux et futuriste.</p>
+      <div class="price">GRATUIT</div>
+      <button class="buy" onclick="setTheme('pink')">ACTIVER</button>
+    </div>
+
+    <div class="panel store-card">
+      <div class="store-icon">🌊</div>
+      <h3>Ocean Blue</h3>
+      <p>Une ambiance bleue inspirée de l'océan.</p>
+      <div class="price">GRATUIT</div>
+      <button class="buy" onclick="setTheme('blue')">ACTIVER</button>
+    </div>
+
+    <div class="panel store-card">
+      <div class="store-icon">💜</div>
+      <h3>Purple Night</h3>
+      <p>Une atmosphère violette mystérieuse.</p>
+      <div class="price">GRATUIT</div>
+      <button class="buy" onclick="setTheme('purple')">ACTIVER</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- THEMES -->
+
+<section id="themes">
+  <h2 class="section-title">🎨 CUSTOMIZATION</h2>
+  <p class="section-sub">
+    Choisis l'ambiance de ton EBK.
+  </p>
+
+  <div class="grid">
+
+    <div class="panel theme-card">
+      <div class="theme-preview"
+        style="background:linear-gradient(120deg,#ff42a1,#8c4dff)">
+      </div>
+      <h3>VICE CITY</h3>
+      <button onclick="setTheme('pink')">SELECT</button>
+    </div>
+
+    <div class="panel theme-card">
+      <div class="theme-preview"
+        style="background:linear-gradient(120deg,#007dff,#00e5ff)">
+      </div>
+      <h3>OCEAN</h3>
+      <button onclick="setTheme('blue')">SELECT</button>
+    </div>
+
+    <div class="panel theme-card">
+      <div class="theme-preview"
+        style="background:linear-gradient(120deg,#5422b5,#c04aff)">
+      </div>
+      <h3>NIGHT</h3>
+      <button onclick="setTheme('purple')">SELECT</button>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <strong>EBK</strong>
+  <p>YOUR WORLD. YOUR AI. YOUR RULES.</p>
+  <p>© 2026 EBK — ALL RIGHTS RESERVED.</p>
+</footer>
+
+<script>
+
+// NAVIGATION
+
+function go(id) {
+  document.getElementById(id).scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+// THEMES
+
+function setTheme(theme) {
+  const root = document.documentElement;
+
+  const themes = {
+    pink: {
+      pink: "#ff42a1",
+      purple: "#8c4dff",
+      blue: "#39c9ff",
+      bg: "#100b20"
+    },
+    blue: {
+      pink: "#00bfff",
+      purple: "#2455d9",
+      blue: "#39e5ff",
+      bg: "#071426"
+    },
+    purple: {
+      pink: "#b45aff",
+      purple: "#6328c9",
+      blue: "#d16aff",
+      bg: "#130b24"
+    }
+  };
+
+  const selected = themes[theme];
+
+  Object.keys(selected).forEach(key => {
+    root.style.setProperty("--" + key, selected[key]);
+  });
+
+  localStorage.setItem("ebk-theme", theme);
+}
+
+// LOAD SAVED THEME
+
+const savedTheme = localStorage.getItem("ebk-theme");
+if (savedTheme) setTheme(savedTheme);
+
+// CHATBOT DEMONSTRATION
+
+const form = document.getElementById("chatForm");
+const input = document.getElementById("userInput");
+const messages = document.getElementById("messages");
+
+function addMessage(text, type) {
+  const message = document.createElement("div");
+  message.className = "message " + type;
+  message.textContent = text;
+  messages.appendChild(message);
+  messages.scrollTop = messages.scrollHeight;
+}
+
+function getReply(text) {
+  const msg = text.toLowerCase();
+
+  if (msg.includes("bonjour") || msg.includes("salut")) {
+    return "Salut ! Bienvenue dans l'univers EBK. Que puis-je faire pour toi ?";
+  }
+
+  if (msg.includes("qui es-tu") || msg.includes("ton nom")) {
+    return "Je suis EBK AI, ton assistant virtuel. Je suis là pour discuter, expliquer et t'aider.";
+  }
+
+  if (msg.includes("math") || msg.includes("calcul")) {
+    return "Je peux t'aider en mathématiques ! Donne-moi ton calcul et nous allons le résoudre ensemble.";
+  }
+
+  if (msg.includes("merci")) {
+    return "Avec plaisir ! N'hésite pas si tu as besoin d'autre chose.";
+  }
+
+  if (msg.includes("gta") || msg.includes("vice city")) {
+    return "Vice City, une ambiance incroyable ! EBK reprend cette inspiration avec sa propre identité.";
+  }
+
+  if (msg.includes("aide") || msg.includes("problème")) {
+    return "Bien sûr ! Explique-moi ton problème avec quelques détails. Nous allons chercher une solution ensemble.";
+  }
+
+  if (msg.includes("heure")) {
+    return "Je n'ai pas accès à l'heure réelle dans cette version, mais je peux t'aider avec des calculs de durée.";
+  }
+
+  return "Intéressant ! Peux-tu m'expliquer un peu plus ce que tu veux savoir ? Je vais essayer de t'aider.";
+}
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(getReply(text), "bot");
+  }, 500);
+});
+
+</script>
+
+</body>
+</html>
