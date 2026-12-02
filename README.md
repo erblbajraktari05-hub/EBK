@@ -1,76 +1,67 @@
-# 🌴 EBK
+🎮 EBK — Gaming Platform
 
-<div align="center">
+Bienvenue sur EBK, une plateforme gaming conçue pour réunir les joueurs et leur permettre de personnaliser leur profil, gérer leurs amis et partager des expériences de jeu.
 
-# EBK
+✨ Fonctionnalités
 
-### YOUR WORLD. YOUR AI. YOUR RULES.
+🏠 Accueil
 
-*Welcome to the EBK universe.*
+* Interface gaming moderne.
+* Accès rapide aux différentes fonctionnalités.
+* Présentation du profil du joueur.
 
-🌴 **A NEW GENERATION OF ARTIFICIAL INTELLIGENCE**
+👤 Profil
 
-</div>
+* Personnalisation du pseudo.
+* Nom d’utilisateur unique.
+* Photo de profil personnalisable.
+* Bannière personnalisable.
+* Sauvegarde du profil.
 
----
+👥 Amis & Groupes
 
-## 🌆 ABOUT EBK
+* Ajouter des amis.
+* Rechercher des joueurs.
+* Gérer sa liste d’amis.
+* Supprimer des amis.
 
-Bienvenue dans EBK, un univers inspiré de GTA VI et de Vice City, revisité avec une identité unique.
+🎯 Classements
 
-EBK réunit intelligence artificielle, personnalisation et divertissement dans une seule plateforme.
+* Ajouter ses propres images.
+* Classer les personnages dans les catégories S, A, B, C et D.
+* Déplacer les images entre les catégories.
+* Inviter des amis à participer.
 
-## 🤖 EBK AI
+⚙️ Paramètres
 
-Un assistant intelligent, astucieux et sympathique.
+* Personnalisation des couleurs.
+* Plusieurs thèmes visuels.
+* Interface adaptée aux appareils mobiles.
 
-- Répond à tes questions.
-- T'aide à résoudre des problèmes.
-- Explique des sujets complexes simplement.
-- Discute naturellement.
-- S'adapte à tes préférences.
+🎨 Design
 
-## 🛍️ EBK STORE
+* Interface sombre.
+* Style gaming futuriste.
+* Couleurs personnalisables.
+* Animations et effets visuels.
+* Design responsive.
 
-Une boutique pour personnaliser ton intelligence artificielle.
+🛠️ Technologies utilisées
 
-- Thèmes exclusifs.
-- Couleurs personnalisées.
-- Personnalités de l'IA.
-- Effets visuels.
-- Apparences premium.
+* HTML5
+* CSS3
+* JavaScript
+* Tailwind CSS
+* Font Awesome
+* Google Fonts
+* LocalStorage
 
-## 🎨 EBK CUSTOMIZATION
+🌐 Accéder à EBK
 
-Crée ton propre univers.
+Ouvrir EBK Gaming Platform
 
-- Interface personnalisable.
-- Ambiance néon.
-- Thèmes Vice City.
-- Couleurs rose, violet et bleu.
-- Effets et animations.
+📌 Projet
 
-## 🌴 EBK WORLD
+EBK est un projet indépendant en développement.
 
-Un univers inspiré de Vice City.
-
-**NEON LIGHTS. PALM TREES. ENDLESS POSSIBILITIES.**
-
----
-
-## 🚀 OUR VISION
-
-Notre objectif : créer une plateforme où l'intelligence artificielle rencontre un univers visuel unique.
-
----
-
-<div align="center">
-
-# EBK
-
-**YOUR WORLD. YOUR AI. YOUR RULES.**
-
-© 2026 EBK — All rights reserved.
-
-</div>
-
+EBK — More Than Gaming.
